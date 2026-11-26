@@ -182,6 +182,11 @@
     // Rebuilt from text nodes: nothing from the address ever becomes markup.
     const reinstall = document.getElementById('reinstall');
     const link = reinstall.querySelector('a');
+    // The browser that removed the extension opens this page: in Microsoft Edge the link
+    // leads to Edge Add-ons, elsewhere it stays on the Chrome Web Store.
+    const inEdge = (navigator.userAgentData?.brands || []).some((b) => b.brand === 'Microsoft Edge')
+      || /\bEdg\//.test(navigator.userAgent);
+    if (inEdge) link.href = 'https://microsoftedge.microsoft.com/addons/detail/fopliiipcnfjlafbdcljfnoajgebnpbp';
     const [before, rest] = text.reinstall.split('{link}');
     const [label, after] = rest.split('{/link}');
     link.textContent = label;
